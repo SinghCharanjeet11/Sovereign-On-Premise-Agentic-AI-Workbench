@@ -196,7 +196,8 @@ class DockerSandbox:
                 read_only=True,
                 tmpfs={WORKSPACE: f"rw,size={request.memory_mb}m,mode=1777"},
                 mem_limit=f"{request.memory_mb}m",
-                # Equal to mem_limit: no swap, or a host with swap lets code exceed the cap.
+                # Equal to mem_limit: no swap, or a host with swap lets code
+                # exceed the cap.
                 memswap_limit=f"{request.memory_mb}m",
                 # Docker takes CPU quota against a 100 ms period.
                 cpu_period=100_000,

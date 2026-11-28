@@ -184,13 +184,13 @@ def _is_local(model: ModelDescriptor) -> bool:
     Part 02 builds from the catalogue. It is conservative: a model this cannot
     place is not treated as local.
     """
-    identifier = model.model_id.lower()
-    return any(provider in identifier for provider in LOCAL_PROVIDERS) or bool(
-        # Catalogue ids are slugs like "reasoner-qwen3-8b-4bit"; every model in
-        # this system comes from that catalogue and is therefore local. The
-        # check is what makes the rule enforceable when that stops being true.
-        identifier
-    )
+    # The registry row records the provider; a model it does not hold is not local.
+    from app.db.database import SessionLocal
+    from app.db.models.model_registry import ModelRecord
+
+    with SessionLocal() as db:
+        record = db.get(ModelRecord, model.model_id)
+    return record is not None and record.provider in LOCAL_PROVIDERS
 
 
 policy_engine = PolicyEngine()

@@ -24,7 +24,9 @@ class ValidationReport:
 
     @property
     def failures(self) -> list[str]:
-        return [c["message"] or c["check"] for c in self.checks if c["result"] == "failed"]
+        return [
+            c["message"] or c["check"] for c in self.checks if c["result"] == "failed"
+        ]
 
     @property
     def passed(self) -> bool:

@@ -39,7 +39,8 @@ def resolve(task_id: UUID, name: str) -> Path:
         raise WorkspaceError("A filename is required.")
 
     base = root(task_id)
-    # Treat "\" as a separator on every OS, so a Windows-style traversal is caught on Linux too.
+    # Treat "\" as a separator on every OS, so a Windows-style traversal
+    # is caught on Linux too.
     candidate = (base / name.replace("\\", "/")).resolve()
     if not candidate.is_relative_to(base):
         # The message names the rule, not the resolved host path: telling a
