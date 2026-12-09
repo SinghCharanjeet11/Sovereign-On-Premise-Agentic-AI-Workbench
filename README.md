@@ -4,6 +4,8 @@
 
 **An AI workbench for confidential plant documents that runs entirely on your own hardware and can prove that nothing left the building.**
 
+**[Live demo](https://charancs2-sovereign-ai-workbench.hf.space)** · CPU-only build on a free Hugging Face Space, sign in as `engineer@mrpl.local` / `workbench`. See [deploy/hf-space](deploy/hf-space/SPACE_README.md) for how it differs from a full deployment.
+
 ![Backend](https://img.shields.io/badge/backend-FastAPI-009688?logo=fastapi&logoColor=white)
 ![Frontend](https://img.shields.io/badge/frontend-React%2019%20%2B%20Vite-61DAFB?logo=react&logoColor=black)
 ![Agents](https://img.shields.io/badge/agents-LangGraph-1C3C3C)

@@ -6,8 +6,6 @@ ADDITIONAL_FEATURES.md
 # ...including the archives they were unpacked from.
 context-backend.zip
 frontend context.zip
-CLAUDE.md
-.claude/
 
 # Secrets. .env.example is the template that IS committed.
 .env
